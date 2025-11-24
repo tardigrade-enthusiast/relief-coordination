@@ -1,0 +1,2 @@
+# relief-coordination
+Volunteers sign up, select their skills and the system automatically shows which relief efforts require those abilities. Companies and organizations can register and post opportunities after basic verification.
