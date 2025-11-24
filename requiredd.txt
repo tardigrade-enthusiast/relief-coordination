@@ -1,0 +1,16 @@
+WHAT WE HAVE TO DO:
+ ▣ A project title
+ ▣ A project description
+       ▣ Include what the project is, how it works, what it does, your approach to the challenge, the anticipated solution of your project, its marketability and its potential for wider application. Also include the language used to write your code and indicate whether any artificial intelligence tools were used.
+           ▣ Entries that show little or no significance to a challenge of the Region will not be competitive.
+           ▣ Innovativeness, efficacy of the solution and commercial potential are among the attributes that the judges value most.
+ ▣ Current Status of Project (e.g., not started, 50% complete etc.)
+ ▣ A link to access the code
+       ▣ The link will be used by the CSF Olympiad Review Committee (CORC) and the judges to view and run the code during the Preliminary Review Session. 
+       ▣ Please make sure that your link is accessible to anyone who has the link. The link should be user friendly and easily opened with commonly available software. 
+ ▣ Instructions on how to access and run your code. 
+ ▣ A link to your repository which has your website/game/video/app as appropriate to show your code in operation as it is today (the front-end/a demonstration of what a user of your website/game/video/app would see). 
+       ▣ You should also include files of designs, flow charts etc., as appropriate to thoroughly describe your website/game/video/app.
+       ▣ The link will be used by the CSF Olympiad Review Committee (CORC)  and the judges to view and run your website/game/video/app during the Preliminary Review Session. 
+       ▣ Please make sure that your link is accessible to anyone who has the link. The link should be user friendly and easily opened with commonly available software. Your link will be shared only with the judges and the CORC.
+       ▣ NB:- The filename of each photo and/or video submitted must be renamed so that it describes unambiguously what is being displayed, and/or add a descriptive caption below the photo. Additionally, for videos, a voice-over describing what is being shown in the video is strongly recommended.
