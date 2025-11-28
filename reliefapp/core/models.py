@@ -4,8 +4,12 @@ from django.db import models
 class Skill(models.Model):
     first_aid = models.TextField()
     xtreme_physical_labour = models.TextField()
-    testingtesting123 = models.TextField()
-    menurmom = models.NumberField()
+    Search_and_rescue = models.TextField()
+    Shelter_and_accommodation = models.TextField()
+    Food_and_water_distribution = models.TextField()
+    Psychological = models.TextField()
+    Transportation = models.TextField()
+    Education_support = models.TextField()
 
 class UserProfile(models.Model):
     name = models.TextField()
