@@ -17,7 +17,7 @@ class UserProfile(models.Model):
     phone_number = models.TextField()
     skills = models.ManyToManyField(Skill)
 
-class Relief_Effort(models.Model):
+class ReliefEffort(models.Model):
     title = models.TextField()
     description = models.TextField()
     location = models.TextField()
