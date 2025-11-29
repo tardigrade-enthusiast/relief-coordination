@@ -2,23 +2,25 @@ from django.db import models
 
 # Create your models here.
 class Skill(models.Model):
-    first_aid = models.TextField()
-    xtreme_physical_labour = models.TextField()
-    Search_and_rescue = models.TextField()
-    Shelter_and_accommodation = models.TextField()
-    Food_and_water_distribution = models.TextField()
-    Psychological = models.TextField()
-    Transportation = models.TextField()
-    Education_support = models.TextField()
-
+    name = models.CharField(max_length=200, unique=True)
+    def __str__(self):
+        return self.name 
+    
 class UserProfile(models.Model):
-    name = models.TextField()
-    email = models.TextField()
-    phone_number = models.TextField()
+    name = models.CharField(max_length=200)
+    email = models.EmailField()
+    phone_number = models.CharField(max_length=15)
     skills = models.ManyToManyField(Skill)
+    def __str__(self):
+        return self.name
 
 class ReliefEffort(models.Model):
-    title = models.TextField()
-    description = models.TextField()
-    location = models.TextField()
-    required_skills = models.ManyToManyField(Skill)
+    title = models.CharField(max_length = 200)
+    description = models.CharField()
+    location = models.CharField(max_length = 200)
+    needed_skills = models.ManyToManyField(Skill)
+    amt_volunteers_needed = models.IntegerField()
+    accept_all_skills = models.BooleanField(default=False)
+    assigned_volunteers = models.ManyToManyField(UserProfile)
+    def __str__(self):
+        return self.name
