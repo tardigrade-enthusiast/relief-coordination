@@ -9,7 +9,6 @@ def homepage(request):
     return render(request, "homepage.html")
 
 def volunteer_dashboard(request):
-    user = request.user
     user_profile = get_object_or_404(UserProfile, user=user)
     user_skills = user_profile.skills.all()
     my_tasks = user_profile.assigned_efforts.all()
@@ -21,7 +20,7 @@ def volunteer_dashboard(request):
     return render(request, "volunteer_dashboard.html", {
         "user_skills": user_skills,
         "tasks": my_tasks,
-        "available tasks": available_tasks
+        "available_tasks": available_tasks
     })
 
 
