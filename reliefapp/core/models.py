@@ -30,12 +30,12 @@ class ReliefEffort(models.Model):
     # like attributes, providing a "Pythonic" way to control how attributes are retrieved, set, and deleted.
     def remaining_slots(self):
         if self.amt_volunteers_needed is None:
-            return None  # unlimited volunteers
+            return None 
         return max(0, self.amt_volunteers_needed - self.assigned_volunteers.count())
     @property
     def is_full(self):
         if self.amt_volunteers_needed is None:
-            return False  # unlimited volunteers
+            return False
         return self.assigned_volunteers.count() >= self.amt_volunteers_needed
     
     @property
