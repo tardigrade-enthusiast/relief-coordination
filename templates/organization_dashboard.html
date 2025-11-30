@@ -1,1 +1,36 @@
 <!-- Organization Dashboard: Button/form to add a new task, list of existing tasks, and button to assign volunteers -->
+<title>Organization Dashboard</title>
+<h1>Organization Dashboard</h1>
+
+<script>
+function showform() {
+    document.getElementById("formArea").style.display = "block";
+}
+</script>
+
+<!-- Button -->
+<button onclick="showform()">Add A New Task</button>
+
+<br><br>
+
+<!-- Form -->
+<div id="formArea" style="display:none;">
+    <form>
+        <label>Task Name:</label><br>
+        <input type="text" name="title"><br><br>
+
+        <label>Task Description:</label><br>
+        <textarea name="description"></textarea><br><br>
+
+        <label>Required Skills:</label><br>
+        <input type="text" name="skills"><br><br>
+
+        <button type="submit">Save Task</button>
+    </form>
+</div>
+
+<h2>Existing Tasks</h2>
+
+<div>
+
+</div>
