@@ -44,4 +44,3 @@ class ReliefEffort(models.Model):
         for skill in self.needed_skills.all():
             names.append(skill.name)
         return names
-
