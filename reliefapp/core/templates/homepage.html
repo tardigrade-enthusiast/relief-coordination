@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+    {% load static %}
 <head>
   <title>Home</title>
     <meta charset="UTF-8">
@@ -38,7 +39,7 @@
 
 <body>
     <div style="text-align:center">
-        <img src="dcrp_logo_final.png" alt="DCRP - Helping you help others." height="320"/>
+        <img src="{% static 'dcrp_logo_final.png' %}" alt="DCRP - Helping you help others." height="320"/>
     </div>
 <h1>DISASTER RELIEF COORDINATION PLATFORM</h1>
 
@@ -73,7 +74,7 @@
     <p>(876) 123-45678</p>
     <p>drcpadmin@gmail.com</p>
     <p style="display:inline-block;">
-        <img src="insta_icon.png" height="27">
+        <img src="{% static 'insta_icon.png' %}" height="27">
         @drcp_official
     </p>
 </footer>
