@@ -37,18 +37,25 @@
 </head>
 
 <body>
-<h1 style= "text-align: center;"> DISASTER-RELIEF COORDINATION PLATFORM </h1>
-<p style= "text-align: center;"> Helping you help others! </p>
+    <div style="text-align:center">
+        <img src="dcrp_logo_final.png" alt="DCRP - Helping you help others." height="320"/>
+    </div>
+<h1>DISASTER RELIEF COORDINATION PLATFORM</h1>
 
-<div style = "text-align:right;" >
-     <button>Log in</button> 
-     <button>Sign Up</button>   
-
-<div style="text-align:right;">
-    <a href="{% url 'volunteer_dashboard' %}"><button>Volunteer Dashboard</button></a>
-    <a href="{% url 'organization_dashboard' %}"><button>Organization Dashboard</button></a>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+    
+    <div>
+        <a href="{% url 'volunteer_dashboard' %}"><button>Volunteer Dashboard</button></a>
+        <a href="{% url 'organization_dashboard' %}"><button>Organization Dashboard</button></a>
+    </div>
+    <div style = "text-align:right;" >
+        <button>Log in</button> 
+        <button>Sign Up</button>
+    </div>    
 </div>
 
+<p> </p>
 <h4>MISSION STATEMENT</h4>
 <p style="text-align: center;">
     Our mission is to bridge the gap between those who need support and those who have the 
@@ -58,14 +65,17 @@
 
 <div style="text-align:center;">
     <a href="{% url 'volunteer_dashboard' %}"><button>Become A Volunteer</button></a>
-    <a href="{% url 'organization_dashboard' %}"><button>Request Help</button></a>
+    <a href="{% url 'organization_dashboard' %}"><button>Register as an Organization</button></a>
 </div>
 
 <footer>
     <p>Contact Us:</p>
     <p>(876) 123-45678</p>
     <p>drcpadmin@gmail.com</p>
-    <p>@drcp</p>
+    <p style="display:inline-block;">
+        <img src="insta_icon.png" height="27">
+        @drcp_official
+    </p>
 </footer>
 </body>
 </html>
