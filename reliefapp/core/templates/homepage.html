@@ -1,42 +1,30 @@
-html {
-    font-size: 10px;
-    font-family: "Lora", serif;
+<head>
+  <h1 style= "text-align: center;"> DISASTER-RELIEF COORDINATION PLATFORM </h1>
+  <p style= "text-align: center;"> Helping you help </p>
+</head>
 
-h1 {
-  font-size: 50px;
-  text-align: center;
-}
+ <body> 
+<div style="text-align:right;">
+    <a href="{% url 'volunteer_dashboard' %}"><button>Volunteer Dashboard</button></a>
+    <a href="{% url 'organization_dashboard' %}"><button>Organization Dashboard</button></a>
+</div>
 
-p,
-li {
-  font-size: 16px;
-  line-height: 1.3;
-  letter-spacing: 1px;
-}
-}
+<h4>MISSION STATEMENT</h4>
+<p style="text-align: center;">
+    Our mission is to bridge the gap between those who need support and those who have the 
+    skills to give it. We aim to create a connected, compassionate community where every 
+    act of service strengthens someone’s future.
+</p>
 
-html {
-  background-color: #cccefb;
-}
+<div style="text-align:center;">
+    <a href="{% url 'volunteer_dashboard' %}"><button>Become A Volunteer</button></a>
+    <a href="{% url 'organization_dashboard' %}"><button>Request Help</button></a>
+</div>
 
-body {
-  width: 600px;
-  margin: 0 auto;
-  background-color: #E3E4FA;
-  padding: 0 20px 20px 20px;
-  border: 5px solid #262842;
-}
-
-h1 {
-  margin: 0;
-  padding: 20px 0;
-  color: #262842;
-  text-shadow: 3px 6px 4px #8393bd;
-}
-
-img {
-  display: block;
-  margin: 0 auto;
-  max-width: 100%;
-}
-kgs-ximf-eji
+<footer>
+    <p>Contact Us:</p>
+    <p>1234567890</p>
+    <p>drcp@admin.gmail.com</p>
+    <p>@drcp</p>
+</footer>
+</body>
