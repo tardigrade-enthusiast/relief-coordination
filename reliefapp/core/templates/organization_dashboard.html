@@ -32,5 +32,26 @@ function showform() {
 <h2>Existing Tasks</h2>
 
 <div>
+    {% for task in all_tasks %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 8px 0;">
+            <strong>{{ task.title }}</strong><br>
+            {{ task.description }}<br>
+            Location: {{ task.location }}<br>
+            Required Skills:
+            {% for s in task.needed_skills.all %}
+                {{ s.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            <br>
+            Volunteers Assigned: {{ task.assigned_volunteers.count }}<br>
 
+            {% if task.amt_volunteers_needed %}
+                Needed: {{ task.amt_volunteers_needed }}  
+                (Remaining: {{ task.remaining_slots }})
+            {% else %}
+                No limit on volunteers
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No tasks created yet.</p>
+    {% endfor %}
 </div>
