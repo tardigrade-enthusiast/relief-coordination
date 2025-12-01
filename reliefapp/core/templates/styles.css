@@ -1,0 +1,42 @@
+html {
+  font-size: 10px;
+  font-family: "Lora", serif;
+
+h1 {
+  font-size: 50px;
+  text-align: center;
+}
+
+p,
+li {
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: 1px;
+}
+}
+
+html {
+  background-color: #cccefb;
+}
+
+body {
+  width: 600px;
+  margin: 0 auto;
+  background-color: #E3E4FA;
+  padding: 0 20px 20px 20px;
+  border: 5px solid #262842;
+}
+
+h1 {
+  margin: 0;
+  padding: 20px 0;
+  color: #262842;
+  text-shadow: 3px 6px 4px #8393bd;
+}
+
+img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
