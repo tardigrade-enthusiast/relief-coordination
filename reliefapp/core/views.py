@@ -9,8 +9,15 @@ def homepage(request):
     return render(request, "homepage.html")
 
 def volunteer_dashboard(request):
-    user = request.user
-    user_profile = get_object_or_404(UserProfile, user=user)
+    if request.user.is_authenticated:
+        try:
+            user_profile = request.user.userprofile
+        except UserProfile.DoesNotExist:
+            user_profile = UserProfile.objects.filter(user__username='guest').first()
+    else:
+        user_profile = UserProfile.objects.filter(user__username='guest').first()
+
+
     user_skills = user_profile.skills.all()
     my_tasks = user_profile.assigned_efforts.all()
 
