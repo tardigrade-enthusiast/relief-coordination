@@ -4,28 +4,27 @@
 </head>
 
  <body> 
-<div style = "text-align:right;" >
-     <button>Log in</button> 
-     <button>Sign Up</button>   
+<div style="text-align:right;">
+    <a href="{% url 'volunteer_dashboard' %}"><button>Volunteer Dashboard</button></a>
+    <a href="{% url 'organization_dashboard' %}"><button>Organization Dashboard</button></a>
 </div>
 
-    <h4> MISSION STATEMENT </h4>
-    <p style= "text-align: center;">Our mission is to bridge the gap between those who need support and those who have the 
-      skills to give it. We aim to create a connected, compassionate community where every act of service strengthens
-      someone’s future.
-      </p>
+<h4>MISSION STATEMENT</h4>
+<p style="text-align: center;">
+    Our mission is to bridge the gap between those who need support and those who have the 
+    skills to give it. We aim to create a connected, compassionate community where every 
+    act of service strengthens someone’s future.
+</p>
 
-<div style = "text-align:center;" >
-     <button> Become A Volunteer </button> 
-     <button> Request Help </button>   
+<div style="text-align:center;">
+    <a href="{% url 'volunteer_dashboard' %}"><button>Become A Volunteer</button></a>
+    <a href="{% url 'organization_dashboard' %}"><button>Request Help</button></a>
 </div>
-    
-    <img>   
- </body>
- 
- <footer>
-    <p> Contact Us: </p>
-    <p> 1234567890 </p>
-    <p> drcp@admin.gmail.com </p>
-    <p> @drcp </p>
- </footer>
+
+<footer>
+    <p>Contact Us:</p>
+    <p>1234567890</p>
+    <p>drcp@admin.gmail.com</p>
+    <p>@drcp</p>
+</footer>
+</body>
