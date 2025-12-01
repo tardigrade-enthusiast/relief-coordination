@@ -57,32 +57,21 @@
     <title>My test page</title>
 </head>
 
+<button onclick="showform()">Add A New Task</button>
+
+
+<div id="formArea" style="display:none;">
+    <form method="POST" action="{% url 'create_relief_effort' %}">
+        {% csrf_token %}
+        {{ form.as_p }}  <!-- This renders all fields from ReliefEffortForm -->
+        <button type="submit">Save Task</button>
+    </form>
+</div>
 <script>
 function showform() {
     document.getElementById("formArea").style.display = "block";
 }
 </script>
-
-<!-- this is the button -->
-<button onclick="showform()">Add A New Task</button>
-
-<br><br>
-
-<!-- this is the form -->
-<div id="formArea" style="display:none;">
-    <form>
-        <label>Task Name:</label><br>
-        <input type="text" name="title"><br><br>
-
-        <label>Task Description:</label><br>
-        <textarea name="description"></textarea><br><br>
-
-        <label>Required Skills:</label><br>
-        <input type="text" name="skills"><br><br>
-
-        <button type="submit">Save Task</button>
-    </form>
-</div>
 
 <h2>Existing Tasks</h2>
 

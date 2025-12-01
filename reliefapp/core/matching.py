@@ -35,7 +35,7 @@ def recommended_opportunities(request):
         "recommendations": recommendationss
     })
 
-# ok so thiss part is for the dashboard of the organizationn
+# ok so this part is for the dashboard of the organizationn
 def org_skill_dashboard(request):
     efforts = ReliefEffort.objects.all()
     skills_data = []

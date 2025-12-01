@@ -8,6 +8,11 @@ class Skill(models.Model):
         return self.name 
     
 class UserProfile(models.Model):
+    USER_TYPES = (
+        ('volunteer', 'Volunteer'),
+        ('organization', 'Organization'),
+    )
+    user_type = models.CharField(max_length=20, choices=USER_TYPES)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=200)
     email = models.EmailField()
@@ -18,6 +23,7 @@ class UserProfile(models.Model):
 
 class ReliefEffort(models.Model):
     title = models.CharField(max_length = 200)
+    created_by = models.ForeignKey(User, on_delete=models.CASCADE)
     description = models.TextField()
     location = models.CharField(max_length = 200)
     needed_skills = models.ManyToManyField(Skill)
