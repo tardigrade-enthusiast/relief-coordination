@@ -3,9 +3,54 @@
 <h1 style= "text-align: center;">Thank you for Volunteering!</h1>
 <h2 style= "text-align: center;">Help the Survivors of Hurricane Melissa Recover Today!</h2>
 <h2 style= "text-align: center;">Dashboard</h2>
-<h4>My Skills</h4>
-<h4>My Tasks</h4>
-<h4>Available Tasks</h4>
+
+<h3>My Skills</h3>
+<ul>
+    {% for skill in user_skills %}
+        <li>{{ skill.name }}</li>
+    {% empty %}
+        <li>No skills listed.</li>
+    {% endfor %}
+</ul>
+
+<h3>My Tasks</h3>
+<ul>
+    {% for task in tasks %}
+        <li>
+            <strong>{{ task.title }}</strong> — {{ task.location }}<br>
+            {{ task.description }}<br>
+            {% if task.remaining_slots != None %}
+                Remaining Slots: {{ task.remaining_slots }}
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>You have no assigned tasks yet.</li>
+    {% endfor %}
+</ul>
+
+<h3>Available Tasks</h3>
+<ul>
+    {% for task in available_tasks %}
+        <li>
+            <strong>{{ task.title }}</strong><br>
+            {{ task.description }}<br>
+            Location: {{ task.location }}<br>
+            Required Skills:
+            {% for s in task.needed_skills.all %}
+                {{ s.name }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            <br>
+
+            {% if task.is_full %}
+                <em>This task is full.</em>
+            {% else %}
+                Remaining Slots: {{ task.remaining_slots }}
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No tasks available for your skillset.</li>
+    {% endfor %}
+</ul>
 <footer>
     <p> Contact Us: </p>
     <p> 1234567890 </p>
