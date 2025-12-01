@@ -2,8 +2,6 @@
 <html>
 <head>
   <title>Home</title>
-  <h1 style= "text-align: center;"> DISASTER-RELIEF COORDINATION PLATFORM </h1>
-  <p style= "text-align: center;"> Helping you help </p>
     <meta charset="UTF-8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +13,7 @@
             margin: 40px;
         }
 
-        h1, h2 {
+        h1, h2, h4 {
             text-align: center;
         }
 
@@ -38,6 +36,19 @@
     </style>
 </head>
 
+<body>
+<h1 style= "text-align: center;"> DISASTER-RELIEF COORDINATION PLATFORM </h1>
+<p style= "text-align: center;"> Helping you help others! </p>
+
+<div style = "text-align:right;" >
+     <button>Log in</button> 
+     <button>Sign Up</button>   
+
+<div style="text-align:right;">
+    <a href="{% url 'volunteer_dashboard' %}"><button>Volunteer Dashboard</button></a>
+    <a href="{% url 'organization_dashboard' %}"><button>Organization Dashboard</button></a>
+</div>
+
 <h4>MISSION STATEMENT</h4>
 <p style="text-align: center;">
     Our mission is to bridge the gap between those who need support and those who have the 
@@ -52,8 +63,8 @@
 
 <footer>
     <p>Contact Us:</p>
-    <p>1234567890</p>
-    <p>drcp@admin.gmail.com</p>
+    <p>(876) 123-45678</p>
+    <p>drcpadmin@gmail.com</p>
     <p>@drcp</p>
 </footer>
 </body>
