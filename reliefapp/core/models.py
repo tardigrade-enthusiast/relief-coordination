@@ -12,12 +12,30 @@ class UserProfile(models.Model):
         ('volunteer', 'Volunteer'),
         ('organization', 'Organization'),
     )
+    PARISHES = [
+    ("Hanover", "Hanover"),
+    ("St.Elizabeth", "St. Elizabeth"),
+    ("St.James", "St.James"),
+    ("Trelawny", "Trelawny"),
+    ("Westmoreland", "Westmoreland"),
+    ("Clarendon", "Clarendon"),
+    ("Manchester", "Manchester"),
+    ("St. Ann", "St. Ann"),
+    ("St.Catherine", "St.Catherine"),
+    ("St. Mary", "St. Mary"),
+    ("Kingston", "Kingston"),
+    ("Portland", "Portland"),
+    ("St. Andrew", "St. Andrew"),
+    ("St. Thomas", "St. Thomas")
+    ]
     user_type = models.CharField(max_length=20, choices=USER_TYPES)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=200)
     email = models.EmailField()
     phone_number = models.CharField(max_length=15)
     skills = models.ManyToManyField(Skill)
+    parish = models.CharField (max_length = 20, choices = PARISHES, blank = False)
+    available = models.BooleanField(default = False)
     def __str__(self):
         return self.name
 
@@ -50,3 +68,13 @@ class ReliefEffort(models.Model):
         for skill in self.needed_skills.all():
             names.append(skill.name)
         return names
+
+class VolunteerApplication(models.Model):
+    volunteer = models.ForeignKey(UserProfile, on_delete=models.CASCAADE)
+    relief_effort = models.ForeignKey(ReliefEffort, on_delete=models.CASCADE)
+    STATUS = [("Pending", "Pending"),
+              ("Accepted", "Accepted"),
+              ("Rejected", "Rejected")]
+    status = models.CharField(max_length = 10, choices = STATUS, default = "Pending")
+    class Meta:
+        unique_together = ("volunteer", "relief_effort")
