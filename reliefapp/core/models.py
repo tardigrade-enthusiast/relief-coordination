@@ -30,6 +30,20 @@ class ReliefEffort(models.Model):
     amt_volunteers_needed = models.IntegerField(verbose_name='Amount of Volunteers Needed', blank=True, null=True)
     accept_all_skills = models.BooleanField(default=False)
     assigned_volunteers = models.ManyToManyField(UserProfile, blank=True, related_name='assigned_efforts')
+
+    STATUS_CHOICES = [
+        ('OPEN', 'Open'),
+        ('PARTIALLY_FILLED', 'Partially Filled'),
+        ('FULL', 'Full'),
+        ('CLOSED', 'Closed'),
+        ('CANCELLED', 'Cancelled'),
+    ]
+
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='OPEN')
+    applicants = models.ManyToManyField(UserProfile, blank=True, related_name='applied_efforts')
+    
     def __str__(self):
         return self.title
     @property # a built-in decorator used to define managed attributes within a class. It allows methods to be accessed 

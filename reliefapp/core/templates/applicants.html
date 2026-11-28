@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Applicants</title>
+</head>
+<body>
+
+    <h1>Applicants for {{ effort.title }}</h1>
+
+    {% for applicant in applicants %}
+        <div>
+            <h3>{{ applicant.name }}</h3>
+            <p>Email: {{ applicant.email }}</p>
+            <p>Phone: {{ applicant.phone_number }}</p>
+
+            <p>Skills:</p>
+            <ul>
+                {% for skill in applicant.skills.all %}
+                    <li>{{ skill.name }}</li>
+                {% empty %}
+                    <li>No skills listed.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p>No applicants yet.</p>
+    {% endfor %}
+
+    <a href="{% url 'organization_dashboard' %}">Back to Dashboard</a>
+
+</body>
+</html>
