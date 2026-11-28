@@ -1,13 +1,16 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>Organization Dashboard</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <link rel="icon" href="{% static 'faviconn.png' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body {
             background-color: #e3e4fa;
@@ -19,16 +22,64 @@
             text-align: center;
         }
 
-        ul {
+        button, .action-button {
+            background-color: #555b9e;
+            color: white;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 14px;
+            display: inline-block;
+            margin: 4px;
+        }
+
+        button:hover, .action-button:hover {
+            background-color: #393e78;
+        }
+
+        .task-card {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            border-radius: 10px;
+            max-width: 750px;
+        }
+
+        .task-card p {
+            margin: 8px 0;
+        }
+
+        .task-actions {
+            margin-top: 15px;
+        }
+
+        .create-section {
+            text-align: center;
+            margin: 25px;
+        }
+
+        #formArea {
             background: white;
             padding: 20px;
             border-radius: 10px;
-            list-style: none;
             max-width: 600px;
+            margin: 15px auto;
         }
 
-        li {
-            margin-bottom: 10px;
+        #formArea input, #formArea textarea, #formArea select {
+            max-width: 100%;
+        }
+
+        .filter-section {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .status {
+            font-weight: bold;
         }
 
         footer {
@@ -39,67 +90,141 @@
 </head>
 
 <body>
-<!-- Organization Dashboard: Button/form to add a new task, list of existing tasks, and button to assign volunteers -->
-<head>
-<title>Organization Dashboard</title>
+
 <h1>Organization Dashboard</h1>
-<!doctype html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="styles/style.css" rel="stylesheet" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" 
-      rel="stylesheet">
-
-    <title>My test page</title>
-</head>
-
-<button onclick="showform()">Add A New Task</button>
-
+<!-- Create Task -->
+<div class="create-section">
+    <button onclick="showform()">Add A New Task</button>
+</div>
 
 <div id="formArea" style="display:none;">
+    <h2>Create Relief Task</h2>
+
     <form method="POST" action="{% url 'create_relief_effort' %}">
         {% csrf_token %}
-        {{ form.as_p }}  <!-- This renders all fields from ReliefEffortForm -->
+        {{ form.as_p }}
         <button type="submit">Save Task</button>
+        <button type="button" onclick="hideform()">Cancel</button>
     </form>
 </div>
+
+<!-- Filter Tasks -->
+<h2>Existing Tasks</h2>
+
+<div class="filter-section">
+    <form method="GET">
+        <label for="status">Filter by status:</label>
+
+        <select name="status" id="status">
+            <option value="">All statuses</option>
+
+            {% for value, label in statuses %}
+                <option value="{{ value }}"
+                    {% if request.GET.status == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Filter</button>
+        <a href="{% url 'organization_dashboard' %}" class="action-button">Clear</a>
+    </form>
+</div>
+
+<!-- Task List -->
+<div>
+    {% for task in all_tasks %}
+
+        <div class="task-card">
+
+            <h2>{{ task.title }}</h2>
+
+            <p>{{ task.description }}</p>
+
+            <p><strong>Location:</strong> {{ task.location }}</p>
+
+            <p>
+                <strong>Required Skills:</strong>
+                {% for s in task.needed_skills.all %}
+                    {{ s.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    None specified
+                {% endfor %}
+            </p>
+
+            <p><strong>Start Date:</strong> {{ task.start_date }}</p>
+            <p><strong>End Date:</strong> {{ task.end_date }}</p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status">{{ task.get_status_display }}</span>
+            </p>
+
+            <p>
+                <strong>Volunteers Assigned:</strong>
+                {{ task.assigned_volunteers.count }}
+            </p>
+
+            {% if task.amt_volunteers_needed %}
+                <p>
+                    <strong>Volunteers Needed:</strong>
+                    {{ task.amt_volunteers_needed }}
+                    (Remaining: {{ task.remaining_slots }})
+                </p>
+            {% else %}
+                <p>No limit on volunteers.</p>
+            {% endif %}
+
+            <!-- Task Actions -->
+            <div class="task-actions">
+
+                <a href="{% url 'edit_relief_effort' task.id %}" class="action-button">
+                    Edit / Postpone
+                </a>
+
+                <a href="{% url 'view_applicants' task.id %}" class="action-button">
+                    View Applicants ({{ task.applicants.count }})
+                </a>
+
+                {% if task.status != 'CLOSED' and task.status != 'CANCELLED' %}
+
+                    <form method="POST" action="{% url 'close_effort' task.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Close Task</button>
+                    </form>
+
+                    <form method="POST" action="{% url 'cancel_effort' task.id %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" onclick="return confirm('Cancel this task?')">
+                            Cancel Task
+                        </button>
+                    </form>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+        <p style="text-align:center;">No tasks created yet.</p>
+    {% endfor %}
+</div>
+
+<footer>
+    <p>Disaster-Relief Coordination Platform</p>
+</footer>
+
 <script>
 function showform() {
     document.getElementById("formArea").style.display = "block";
 }
+
+function hideform() {
+    document.getElementById("formArea").style.display = "none";
+}
 </script>
 
-<h2>Existing Tasks</h2>
-
-<div>
-    {% for task in all_tasks %}
-        <div style="border: 1px solid #ccc; padding: 10px; margin: 8px 0;">
-            <strong>{{ task.title }}</strong><br>
-            {{ task.description }}<br>
-            Location: {{ task.location }}<br>
-            Required Skills:
-            {% for s in task.needed_skills.all %}
-                {{ s.name }}{% if not forloop.last %}, {% endif %}
-            {% endfor %}
-            <br>
-            Volunteers Assigned: {{ task.assigned_volunteers.count }}<br>
-
-            {% if task.amt_volunteers_needed %}
-                Needed: {{ task.amt_volunteers_needed }}  
-                (Remaining: {{ task.remaining_slots }})
-            {% else %}
-                No limit on volunteers
-            {% endif %}
-        </div>
-    {% empty %}
-        <p>No tasks created yet.</p>
-    {% endfor %}
-</div>
 </body>
 </html>
