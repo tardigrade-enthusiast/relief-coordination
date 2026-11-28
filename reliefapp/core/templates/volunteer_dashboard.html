@@ -58,7 +58,22 @@
 
     <title>My test page</title>
 </head>
+<h3>Edit Profile</h3>
+<a href="{% url 'edit_profile' %}">Update My Profile</a>
+<p>
+    {% if user_profile.available %}
+        Available
+    {% else %}
+        Unavailable
+    {% endif %}
+</p>
 
+<form method="POST" action="{% url 'toggle_availability' %}">
+    {% csrf_token %}
+    <button type="submit">
+        Toggle Availability
+    </button>
+</form>
 <h3>My Skills</h3>
 <ul>
     {% for skill in user_skills %}
