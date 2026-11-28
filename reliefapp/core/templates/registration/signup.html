@@ -1,0 +1,16 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create an account | DRCP</title><link rel="stylesheet" href="{% static 'core/drcp.css' %}"></head>
+<body>
+<div class="su"><div class="su-card">
+  <section class="su-promo"><div class="su-brand">DRCP</div><div><div class="su-spark">✦</div><h1>There’s a place for everyone in recovery.</h1><p>Join the community connecting willing hands with neighbours who need support.</p></div><div>DISASTER RELIEF COORDINATION</div></section>
+  <section class="su-form"><h2>Create your account</h2><p class="su-sub">Choose how you’d like to take part.</p>
+    <form><span class="su-label">I’m joining as a…</span><div class="su-roles"><label class="su-role"><input type="radio" name="account_type" value="volunteer"> Volunteer</label><label class="su-role"><input type="radio" name="account_type" value="organization"> Organisation</label></div>
+      <label class="su-label" for="signup_username">Username</label><input class="su-input" id="signup_username" name="username" placeholder="Choose a username">
+      <label class="su-label" for="signup_password">Password</label><input class="su-input" id="signup_password" name="password" type="password" placeholder="Create a password"><p class="su-help">Your account will need profile details before registration can be connected.</p>
+      <button class="su-submit" type="button">Create account</button>
+    </form><p class="su-switch">Already registered? <a class="su-link" href="{% url 'login' %}">Sign in</a></p>
+  </section>
+</div></div>
+</body></html>
