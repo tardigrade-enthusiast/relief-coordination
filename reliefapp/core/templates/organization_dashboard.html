@@ -1,104 +1,20 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Organization Dashboard</title>
-    <meta charset="UTF-8">
-    <link rel="icon" href="{% static 'faviconn.png' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #e3e4fa;
-            font-family: "Lora", serif;
-            margin: 40px;
-        }
-
-        h1, h2 {
-            text-align: center;
-        }
-
-        ul {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            list-style: none;
-            max-width: 600px;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        footer {
-            margin-top: 40px;
-            text-align: center;
-        }
-    </style>
-</head>
-
-<body>
-<!-- Organization Dashboard: Button/form to add a new task, list of existing tasks, and button to assign volunteers -->
-<head>
-<title>Organization Dashboard</title>
-<h1>Organization Dashboard</h1>
+{% load static %}
 <!doctype html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="styles/style.css" rel="stylesheet" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" 
-      rel="stylesheet">
-
-    <title>My test page</title>
-</head>
-
-<button onclick="showform()">Add A New Task</button>
-
-
-<div id="formArea" style="display:none;">
-    <form method="POST" action="{% url 'create_relief_effort' %}">
-        {% csrf_token %}
-        {{ form.as_p }}  <!-- This renders all fields from ReliefEffortForm -->
-        <button type="submit">Save Task</button>
-    </form>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Organisation Dashboard | DRCP</title><link rel="stylesheet" href="{% static 'core/drcp.css' %}"></head>
+<body>
+<div class="op">
+  <header class="op-nav"><div class="op-wrap op-navrow"><div class="op-brand">DRCP</div><nav class="op-links"><a href="{% url 'organization_dashboard' %}">Dashboard</a><a href="#tasks">My tasks</a><a href="#tasks">Applicants</a></nav><a class="op-profile" href="{% url 'logout' %}">Log out</a></div></header>
+  <main class="op-wrap">
+    <section class="op-hero"><div class="op-kicker">Organisation workspace</div><div class="op-row"><div><h1>Organisation Dashboard</h1><p>Coordinate relief tasks and meet the volunteers ready to help.</p></div><details class="op-create"><summary class="op-btn">＋ Add a new task</summary><form class="op-create-form" method="post" action="{% url 'create_relief_effort' %}">{% csrf_token %}{{ form.as_p }}<button class="op-btn" type="submit">Save task</button></form></details></div></section>
+    <section class="op-stats"><div class="op-stat"><span>Your tasks</span><strong>{{ all_tasks|length }}</strong></div><div class="op-stat"><span>Volunteer applications</span><strong>{{ applicants_count }}</strong></div><div class="op-stat"><span>Volunteers still needed</span><strong>{{ remaining_volunteers }}</strong></div></section>
+    <section class="op-section" id="tasks"><div class="op-row"><div><h2>✦ Your relief tasks</h2><p class="op-muted">Edit opportunities and review volunteer applicants.</p></div><form class="op-filter" method="get" action="{% url 'organization_dashboard' %}"><select name="status"><option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="op-btn light" type="submit">Filter</button></form></div>
+      {% for task in all_tasks %}<article class="op-task"><div class="op-tasktop"><div><h3>{{ task.title }}</h3><p>{{ task.description }}</p></div><span class="op-status{% if task.status == 'PARTIALLY_FILLED' %} partial{% elif task.status == 'CLOSED' %} closed{% elif task.status == 'CANCELLED' %} cancelled{% endif %}">{{ task.get_status_display }}</span></div>
+        <div class="op-details"><div><b>Location:</b> {{ task.location }}</div><div><b>Required skills:</b> {% for skill in task.needed_skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% empty %}None listed{% endfor %}</div><div><b>Assigned:</b> {{ task.assigned_volunteers.count }} volunteers</div><div><b>Still needed:</b> {% if task.remaining_slots != None %}{{ task.remaining_slots }}{% else %}No limit{% endif %}</div><div><b>Dates:</b> {{ task.start_date|default:'Not set' }}{% if task.end_date %} – {{ task.end_date }}{% endif %}</div></div>
+        <div class="op-apps"><h4>Applicants · {{ task.applicants.count }}</h4>{% for applicant in task.applicants.all %}<div class="op-applicant"><div><b>{{ applicant.name }}</b><div class="op-skills">{% for skill in applicant.skills.all %}{{ skill.name }}{% if not forloop.last %} · {% endif %}{% empty %}No skills listed{% endfor %}</div></div></div>{% empty %}<p class="op-muted">No applicants yet.</p>{% endfor %}</div>
+        <div class="op-actions"><a class="op-btn" href="{% url 'view_applicants' task.id %}">View applicants</a><a class="op-btn light" href="{% url 'edit_relief_effort' task.id %}">Edit task</a><a class="op-btn light" href="{% url 'edit_relief_effort' task.id %}">Postpone / change dates</a><form method="post" action="{% url 'close_effort' task.id %}">{% csrf_token %}<button class="op-btn light" type="submit">Close task</button></form><form method="post" action="{% url 'cancel_effort' task.id %}">{% csrf_token %}<button class="op-btn danger" type="submit">Cancel</button></form></div>
+      </article>{% empty %}<p class="op-muted">No tasks created yet. Use “Add a new task” to post your first opportunity.</p>{% endfor %}
+    </section>
+  </main>
 </div>
-<script>
-function showform() {
-    document.getElementById("formArea").style.display = "block";
-}
-</script>
-
-<h2>Existing Tasks</h2>
-
-<div>
-    {% for task in all_tasks %}
-        <div style="border: 1px solid #ccc; padding: 10px; margin: 8px 0;">
-            <strong>{{ task.title }}</strong><br>
-            {{ task.description }}<br>
-            Location: {{ task.location }}<br>
-            Required Skills:
-            {% for s in task.needed_skills.all %}
-                {{ s.name }}{% if not forloop.last %}, {% endif %}
-            {% endfor %}
-            <br>
-            Volunteers Assigned: {{ task.assigned_volunteers.count }}<br>
-
-            {% if task.amt_volunteers_needed %}
-                Needed: {{ task.amt_volunteers_needed }}  
-                (Remaining: {{ task.remaining_slots }})
-            {% else %}
-                No limit on volunteers
-            {% endif %}
-        </div>
-    {% empty %}
-        <p>No tasks created yet.</p>
-    {% endfor %}
-</div>
-</body>
-</html>
+</body></html>

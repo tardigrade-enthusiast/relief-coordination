@@ -1,19 +1,2 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Relief Effort</title>
-</head>
-<body>
-
-    <h1>Edit Relief Effort</h1>
-
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Save Changes</button>
-    </form>
-
-    <a href="{% url 'organization_dashboard' %}">Back to Dashboard</a>
-
-</body>
-</html>
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Edit task | DRCP</title><link rel="stylesheet" href="{% static 'core/drcp.css' %}"></head><body><div class="op"><header class="op-nav"><div class="op-wrap op-navrow"><div class="op-brand">DRCP</div><a class="op-profile" href="{% url 'organization_dashboard' %}">Back to dashboard</a></div></header><main class="op-wrap"><section class="op-hero"><div class="op-kicker">Task management</div><h1>Edit {{ effort.title }}</h1><form class="op-create-form" style="position:static;width:100%;max-height:none;box-shadow:none" method="post">{% csrf_token %}{{ form.as_p }}<button class="op-btn" type="submit">Save changes</button></form></section></main></div></body></html>
