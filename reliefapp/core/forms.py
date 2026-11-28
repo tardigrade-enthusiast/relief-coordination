@@ -1,11 +1,20 @@
 from django import forms
-from .models import ReliefEffort
+from .models import ReliefEffort, UserProfile, VolunteerApplication
 
 class ReliefEffortForm(forms.ModelForm):
     class Meta:
         model = ReliefEffort
         fields = ['title', 'description', 'location', 'needed_skills', 'amt_volunteers_needed', 'accept_all_skills']
 
+class VolunteerProfileForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ["name", "email", "phone_number", "skills", "parish"]
+
+class VolunteerApplicationForm(forms.ModelForm):
+    class Meta:
+        model = VolunteerApplication
+        fields = ["relief_effort"]
 #  title = models.CharField(max_length = 200)
  # created_by = models.ForeignKey(User, on_delete=models.CASCADE) NOT INCLUDED
   # description = models.TextField()
