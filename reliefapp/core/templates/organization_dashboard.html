@@ -73,7 +73,30 @@ function showform() {
     document.getElementById("formArea").style.display = "block";
 }
 </script>
+<h2>Available Volunteers</h2>
 
+<div>
+    {% for volunteer in available_volunteers %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 8px 0;">
+
+            <strong>{{ volunteer.name }}</strong><br>
+
+            Email: {{ volunteer.email }}<br>
+            Phone: {{ volunteer.phone_number }}<br>
+            Parish: {{ volunteer.parish }}<br>
+
+            Skills:
+            {% for skill in volunteer.skills.all %}
+                {{ skill.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                No skills listed.
+            {% endfor %}
+
+        </div>
+    {% empty %}
+        <p>No volunteers are currently available.</p>
+    {% endfor %}
+</div>
 <h2>Existing Tasks</h2>
 
 <div>
