@@ -1,0 +1,6 @@
+<h3>Add A New Task</h3>
+<form method="POST">
+    {% csrf_token %} <!-- Look how secure we are 😊 -->
+    {{ form.as_p }}
+    <button type="submit">Save Task</button>
+</form>
