@@ -1,21 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Login</title>
-</head>
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in | DRCP</title><link rel="stylesheet" href="{% static 'core/drcp.css' %}"></head>
 <body>
-
-    <h1>Login</h1>
-
-    {% if form.errors %}
-        <p>Your username or password is incorrect.</p>
-    {% endif %}
-
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Login</button>
-    </form>
-
-</body>
-</html>
+<div class="si"><div class="si-card">
+  <section class="si-promo"><div class="si-brand">DRCP</div><div><div class="si-spark">✦</div><h1>Communities are stronger when we show up for each other.</h1><p>Sign in to find relief opportunities or coordinate support for your community.</p></div><div>DISASTER RELIEF COORDINATION</div></section>
+  <section class="si-form"><h2>Welcome back</h2><p class="si-sub">Sign in to continue.</p>
+    {% if form.errors %}<div class="si-error">Your username or password is incorrect. Please try again.</div>{% endif %}
+    <form method="post" action="{% url 'login' %}">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <label class="si-label" for="id_username">Username</label>{{ form.username }}
+      <label class="si-label" for="id_password">Password</label>{{ form.password }}
+      <p class="si-forgot"><a href="#">Forgot password?</a></p><button class="si-submit" type="submit">Sign in</button>
+    </form><p class="si-switch">New to DRCP? <a class="si-link" href="{% url 'signup' %}">Create an account</a></p>
+  </section>
+</div></div>
+</body></html>
