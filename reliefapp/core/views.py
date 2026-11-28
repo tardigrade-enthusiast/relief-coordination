@@ -1,6 +1,9 @@
-from django.shortcuts import render, redirect
-from .models import ReliefEffort, UserProfile, Skill
-from .forms import ReliefEffortForm
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
+from django.contrib import messages
+from .models import ReliefEffort, UserProfile, Skill, VolunteerApplication
+from .forms import ReliefEffortForm, VolunteerProfileForm, VolunteerApplicationForm
 from django.db.models import Q
 
 
@@ -55,3 +58,64 @@ def organization_dashboard(request):
         "form": form,
         "all_tasks": all_tasks
     })
+
+@login_required
+def organization_dashboard(request):
+
+    user_profile = get_object_or_404(UserProfile, user=request.user)
+    if user_profile.user_type != 'organization':
+        return redirect('homepage')
+
+    form = ReliefEffortForm()
+    all_tasks = ReliefEffort.objects.all()
+
+    available_volunteers = UserProfile.objects.filter(user_type='volunteer',available=True).prefetch_related('skills')
+    return render(request, "organization_dashboard.html", {
+        "form": form,
+        "all_tasks": all_tasks,
+        "available_volunteers": available_volunteers
+    })
+
+@login_required
+def edit_profile(request):
+
+    profile = get_object_or_404(UserProfile, user=request.user, user_type='volunteer')
+    if request.method == "POST":
+        form = VolunteerProfileForm(request.POST, instance=profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Profile updated successfully!")
+            return redirect('volunteer_dashboard')
+    else:
+        form = VolunteerProfileForm(instance=profile)
+    return render(request, "edit_profile.html", {"form": form})
+
+@login_required
+def apply_for_effort(request):
+
+    profile = get_object_or_404(UserProfile, user=request.user, user_type='volunteer')
+    if request.method == "POST":
+        form = VolunteerApplicationForm(request.POST)
+        if form.is_valid():
+            application = form.save(commit=False)
+            application.volunteer = profile
+            if not VolunteerApplication.objects.filter(
+                volunteer=profile,
+                relief_effort=application.relief_effort
+            ).exists():
+                application.save()
+                messages.success(request, "Application submitted!")
+            else:
+                messages.error(request, "You have already applied.")
+            return redirect('volunteer_dashboard')
+    else:
+        form = VolunteerApplicationForm()
+    return render(request, "apply_for_effort.html", {"form": form})
+
+@login_required
+@require_POST
+def toggle_availability(request):
+    profile = get_object_or_404(UserProfile, user=request.user, user_type='volunteer')
+    profile.available = not profile.available
+    profile.save(update_fields=['available'])
+    return redirect('volunteer_dashboard')
