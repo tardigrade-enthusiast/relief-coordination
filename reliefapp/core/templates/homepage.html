@@ -1,83 +1,31 @@
-<!DOCTYPE html>
-<html>
-    {% load static %}
+{% load static %}
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Home</title>
-    <meta charset="UTF-8">
-    <link rel="icon" href="{% static 'faviconn.png' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #e3e4fa;
-            font-family: "Lora", serif;
-            margin: 40px;
-        }
-
-        h1, h2, h4 {
-            text-align: center;
-        }
-
-        ul {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            list-style: none;
-            max-width: 600px;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        footer {
-            margin-top: 40px;
-            text-align: center;
-        }
-    </style>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DRCP | Disaster Relief Coordination Platform</title>
+  <link rel="stylesheet" href="{% static 'core/drcp.css' %}">
 </head>
-
 <body>
-    <div style="text-align:center">
-        <img src="{% static 'dcrp_logo_final.png' %}" alt="DCRP - Helping you help others." height="320"/>
-    </div>
-<h1>DISASTER RELIEF COORDINATION PLATFORM</h1>
-
-<div>
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-    
-    <div>
-        <a href="{% url 'volunteer_dashboard' %}"><button>Volunteer Dashboard</button></a>
-        <a href="{% url 'organization_dashboard' %}"><button>Organization Dashboard</button></a>
-    </div>
-    <div style = "text-align:right;" >
-        <button>Log in</button> 
-        <button>Sign Up</button>
-    </div>    
+<div class="hp">
+  <header class="hp-header"><div class="hp-wrap hp-headrow">
+    <a class="hp-brand" href="{% url 'homepage' %}">DRCP</a>
+    <nav class="hp-nav"><a href="#how-it-works">How it works</a><a href="{% url 'volunteer_dashboard' %}">Volunteer dashboard</a><a href="{% url 'organization_dashboard' %}">Organisation dashboard</a></nav>
+    <div class="hp-actions" style="margin:0"><a class="hp-btn alt" href="{% url 'login' %}">Log in</a><a class="hp-btn" href="{% url 'signup' %}">Join us</a></div>
+  </div></header>
+  <main>
+    <section class="hp-hero"><div class="hp-wrap hp-grid">
+      <div><div class="hp-kicker">Community-powered disaster relief</div><h1>When we help together, recovery feels closer.</h1><p>DRCP brings volunteers and relief organisations together in one place, so communities can coordinate the support and skills they need.</p><div class="hp-actions"><a class="hp-btn" href="{% url 'signup' %}">Become a volunteer</a><a class="hp-btn alt" href="{% url 'signup' %}">Register your organisation</a></div></div>
+      <div class="hp-art"><div class="hp-symbol">✦</div><h2>Stronger together</h2><p>Local people. Shared purpose. Community recovery.</p></div>
+    </div></section>
+    <section class="hp-wrap hp-mission"><div class="hp-kicker">Our mission</div><h2>Relief works better when we work together.</h2><p>We connect people who need support with volunteers and organisations ready to offer it. By bringing tasks, skills, and locations together, DRCP helps communities coordinate their recovery.</p></section>
+    <section class="hp-wrap hp-section" id="how-it-works"><h2 class="hp-section-title">A simple way to make a difference</h2><p class="hp-section-sub">Find your place in the recovery effort.</p><div class="hp-cards">
+      <article class="hp-card"><div class="hp-icon">＋</div><h3>1. Join the community</h3><p>Create a volunteer or organisation account and share the skills or support you can offer.</p></article>
+      <article class="hp-card"><div class="hp-icon">⌕</div><h3>2. Find the right match</h3><p>Explore relief tasks by location, status, and the skills each opportunity needs.</p></article>
+      <article class="hp-card"><div class="hp-icon">✦</div><h3>3. Support recovery</h3><p>Apply for a task or coordinate volunteers so help can reach the community.</p></article>
+    </div></section>
+    <section class="hp-wrap"><div class="hp-cta"><h2>Every helping hand matters.</h2><p>Take the first step toward supporting your community.</p><a class="hp-btn" href="{% url 'signup' %}">Get started</a></div></section>
+  </main>
+  <footer class="hp-footer"><div class="hp-wrap hp-footrow"><span>DRCP · Disaster Relief Coordination Platform</span><span>Contact: drcpadmin@gmail.com</span></div></footer>
 </div>
-
-<p> </p>
-<h4>MISSION STATEMENT</h4>
-<p style="text-align: center;">
-    Our mission is to bridge the gap between those who need support and those who have the 
-    skills to give it. We aim to create a connected, compassionate community where every 
-    act of service strengthens someone’s future.
-</p>
-
-<div style="text-align:center;">
-    <a href="{% url 'volunteer_dashboard' %}"><button>Become A Volunteer</button></a>
-    <a href="{% url 'organization_dashboard' %}"><button>Register as an Organization</button></a>
-</div>
-
-<footer>
-    <p>Contact Us:</p>
-    <p>(876) 123-45678</p>
-    <p>drcpadmin@gmail.com</p>
-    <p style="display:inline-block;">
-        <img src="{% static 'insta_icon.png' %}" height="27">
-        @drcp_official
-    </p>
-</footer>
-</body>
-</html>
+</body></html>

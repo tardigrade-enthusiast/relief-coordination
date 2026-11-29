@@ -1,117 +1,21 @@
 {% load static %}
-<!DOCTYPE html>
-<html>
-    <html lang="en-US">
-<head>
-    <meta charset="UTF-8">
-    <link rel="icon" href="{% static 'faviconn.png' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #e3e4fa;
-            font-family: "Lora", serif;
-            margin: 40px;
-        }
-
-        h1, h2 {
-            text-align: center;
-        }
-
-        ul {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            list-style: none;
-            max-width: 600px;
-        }
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        footer {
-            margin-top: 40px;
-            text-align: center;
-        }
-    </style>
-</head>
-
-<body>
-<!-- Volunteer Dashboard Page: Displays your tasks, available tasks, and skills -->
-<head>
-<h1 style= "text-align: center;">Thank you for Volunteering!</h1>
-<h2 style= "text-align: center;">Help the Survivors of Hurricane Melissa Recover Today!</h2>
-<h2 style= "text-align: center;">Dashboard</h2>
 <!doctype html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="styles/style.css" rel="stylesheet" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" 
-      rel="stylesheet">
-
-    <title>My test page</title>
-</head>
-
-<h3>My Skills</h3>
-<ul>
-    {% for skill in user_skills %}
-        <li>{{ skill.name }}</li>
-    {% empty %}
-        <li>No skills listed.</li>
-    {% endfor %}
-</ul>
-
-<h3>My Tasks</h3>
-<ul>
-    {% for task in tasks %}
-        <li>
-            <strong>{{ task.title }}</strong> — {{ task.location }}<br>
-            {{ task.description }}<br>
-            {% if task.remaining_slots != None %}
-                Remaining Slots: {{ task.remaining_slots }}
-            {% endif %}
-        </li>
-    {% empty %}
-        <li>You have no assigned tasks yet.</li>
-    {% endfor %}
-</ul>
-
-<h3>Available Tasks</h3>
-<ul>
-    {% for task in available_tasks %}
-        <li>
-            <strong>{{ task.title }}</strong><br>
-            {{ task.description }}<br>
-            Location: {{ task.location }}<br>
-            Required Skills:
-            {% for s in task.needed_skills.all %}
-                {{ s.name }}{% if not forloop.last %}, {% endif %}
-            {% endfor %}
-            <br>
-
-            {% if task.is_full %}
-                <em>This task is full.</em>
-            {% else %}
-                Remaining Slots: {{ task.remaining_slots }}
-            {% endif %}
-        </li>
-    {% empty %}
-        <li>No tasks available for your skillset.</li>
-    {% endfor %}
-</ul>
-<footer>
-    <p> Contact Us: </p>
-    <p> 1234567890 </p>
-    <p> drcp@admin.gmail.com </p>
-    <p> @drcp </p>
- </footer>
-</body>
-</html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Volunteer Dashboard | DRCP</title><link rel="stylesheet" href="{% static 'core/drcp.css' %}"></head>
+<body>
+<div class="vp">
+  <header class="vp-nav"><div class="vp-wrap vp-navrow"><div class="vp-brand">DRCP</div><nav class="vp-links"><a href="{% url 'volunteer_dashboard' %}">Dashboard</a><a href="#available-tasks">Find tasks</a><a href="#my-tasks">My tasks</a></nav><a class="vp-profile" href="{% url 'logout' %}">Log out</a></div></header>
+  <main class="vp-wrap">
+    <section class="vp-hero"><div class="vp-kicker">Your kindness makes a difference</div><h1>Welcome{% if user.is_authenticated %}, {{ user.username }}{% endif %}!</h1><p>Find a meaningful way to support your community.</p><span class="vp-tag">✦ Ready to lend a hand?</span></section>
+    <section class="vp-grid">
+      <div class="vp-card"><h2>Your parish</h2><p class="vp-muted">Filter opportunities by location.</p><form class="vp-row vp-form-filter" method="get" action="{% url 'volunteer_dashboard' %}"><select class="vp-select" name="location"><option value="">All parishes</option><option value="Westmoreland" {% if request.GET.location == 'Westmoreland' %}selected{% endif %}>Westmoreland</option><option value="St. Elizabeth" {% if request.GET.location == 'St. Elizabeth' %}selected{% endif %}>St. Elizabeth</option><option value="St. James" {% if request.GET.location == 'St. James' %}selected{% endif %}>St. James</option><option value="Hanover" {% if request.GET.location == 'Hanover' %}selected{% endif %}>Hanover</option></select><button class="vp-btn" type="submit">Filter tasks</button></form></div>
+      <div class="vp-card"><h2>Your availability</h2><p class="vp-muted">Let organisations know you’re ready to help.</p><label class="vp-toggle"><input type="checkbox"> I’m available to volunteer</label><p class="vp-muted">Availability saving needs a profile setting in the backend.</p></div>
+    </section>
+    <section class="vp-card vp-section"><h2>My skills</h2><p class="vp-muted">Skills listed on your profile</p><div class="vp-tags">{% for skill in user_skills %}<span class="vp-tag">{{ skill.name }}</span>{% empty %}<span class="vp-muted">No skills listed yet.</span>{% endfor %}</div></section>
+    <section class="vp-section" id="my-tasks"><h2>My tasks</h2><div class="vp-taskgrid">{% for task in tasks %}<article class="vp-task"><div class="vp-tasktop"><h3>{{ task.title }}</h3><span class="vp-status">{{ task.get_status_display }}</span></div><p>{{ task.description }}</p><p><b>Location:</b> {{ task.location }}</p>{% if task.remaining_slots != None %}<p><b>Openings remaining:</b> {{ task.remaining_slots }}</p>{% endif %}</article>{% empty %}<p class="vp-empty">No assigned tasks yet. Browse opportunities below to find a way to help.</p>{% endfor %}</div></section>
+    <section class="vp-section" id="available-tasks"><div class="vp-row"><div><h2>✦ Opportunities near you</h2><p class="vp-muted">Choose a task that fits your skills and location.</p></div><a class="vp-btn light" href="{% url 'volunteer_dashboard' %}">Clear filter</a></div>
+      <div class="vp-taskgrid">{% for task in available_tasks %}<article class="vp-task"><div class="vp-tasktop"><h3>{{ task.title }}</h3><span class="vp-status{% if task.status == 'PARTIALLY_FILLED' %} partial{% endif %}">{{ task.get_status_display }}</span></div><p>{{ task.description }}</p><p><b>Location:</b> {{ task.location }}</p><p><b>Skills:</b> {% for skill in task.needed_skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% empty %}Open to all skills{% endfor %}</p>{% if task.remaining_slots != None %}<p><b>Openings:</b> {{ task.remaining_slots }}</p>{% endif %}<div class="vp-apply">{% if user.is_authenticated %}<form method="post" action="{% url 'apply_for_effort' task.id %}">{% csrf_token %}<button class="vp-btn" type="submit">Apply for task</button></form>{% else %}<a class="vp-btn" href="{% url 'login' %}">Log in to apply</a>{% endif %}</div></article>{% empty %}<p class="vp-empty">No open tasks match your skills or location right now.</p>{% endfor %}</div>
+    </section>
+  </main><footer class="vp-footer">DRCP · Disaster Relief Coordination Platform</footer>
+</div>
+</body></html>
