@@ -9,6 +9,9 @@ urlpatterns = [
 
     path("org/create/", views.create_relief_effort, name="create_relief_effort"),
 
+    path("volunteer/edit-profile/", views.edit_profile, name="edit_profile"),
+    path("volunteer/toggle-availability/", views.toggle_availability, name="toggle_availability"),
+
     path("org/edit/<int:effort_id>/", views.edit_relief_effort, name="edit_relief_effort"),
 
     path("org/<int:effort_id>/close/", views.update_task_status, {'action': 'close'}, name="close_effort"),
