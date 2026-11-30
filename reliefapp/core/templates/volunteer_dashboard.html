@@ -1,13 +1,16 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
-    <html lang="en-US">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Volunteer Dashboard | DRCP</title>
     <link rel="icon" href="{% static 'faviconn.png' %}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body {
             background-color: #e3e4fa;
@@ -19,16 +22,55 @@
             text-align: center;
         }
 
+        h3 {
+            margin-bottom: 10px;
+        }
+
         ul {
             background: white;
             padding: 20px;
             border-radius: 10px;
             list-style: none;
-            max-width: 600px;
+            max-width: 750px;
+            margin: 15px auto;
         }
 
         li {
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .nav {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .nav a, button {
+            background: #555b9e;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            margin: 4px;
+        }
+
+        .filter {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .task {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 12px auto;
+            max-width: 750px;
+        }
+
+        .task p {
+            margin: 8px 0;
         }
 
         footer {
@@ -39,26 +81,17 @@
 </head>
 
 <body>
-<!-- Volunteer Dashboard Page: Displays your tasks, available tasks, and skills -->
-<head>
-<h1 style= "text-align: center;">Thank you for Volunteering!</h1>
-<h2 style= "text-align: center;">Help the Survivors of Hurricane Melissa Recover Today!</h2>
-<h2 style= "text-align: center;">Dashboard</h2>
-<!doctype html>
-<html lang="en-US">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <link href="styles/style.css" rel="stylesheet" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link 
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" 
-      rel="stylesheet">
+<div class="nav">
+    <a href="{% url 'volunteer_dashboard' %}">Dashboard</a>
+    <a href="#available-tasks">Find Tasks</a>
+    <a href="#my-tasks">My Tasks</a>
+    <a href="{% url 'logout' %}">Log Out</a>
+</div>
 
-    <title>My test page</title>
-</head>
+<h1>Thank you for Volunteering!</h1>
+<h2>Help the Survivors of Hurricane Melissa Recover Today!</h2>
+<h2>Dashboard</h2>
 
 <h3>My Skills</h3>
 <ul>
@@ -69,49 +102,85 @@
     {% endfor %}
 </ul>
 
-<h3>My Tasks</h3>
-<ul>
+<section id="my-tasks">
+    <h3>My Tasks</h3>
+
     {% for task in tasks %}
-        <li>
-            <strong>{{ task.title }}</strong> — {{ task.location }}<br>
-            {{ task.description }}<br>
+        <div class="task">
+            <strong>{{ task.title }}</strong>
+            <p>{{ task.description }}</p>
+            <p>Location: {{ task.location }}</p>
+            <p>Status: {{ task.get_status_display }}</p>
+
             {% if task.remaining_slots != None %}
-                Remaining Slots: {{ task.remaining_slots }}
+                <p>Remaining Slots: {{ task.remaining_slots }}</p>
             {% endif %}
-        </li>
+        </div>
     {% empty %}
-        <li>You have no assigned tasks yet.</li>
+        <p style="text-align:center;">You have no assigned tasks yet.</p>
     {% endfor %}
-</ul>
+</section>
 
-<h3>Available Tasks</h3>
-<ul>
+<section id="available-tasks">
+
+    <h3>Available Opportunities</h3>
+
+    <div class="filter">
+        <form method="GET" action="{% url 'volunteer_dashboard' %}">
+            <label for="location">Filter by parish/location:</label>
+
+            <input type="text" name="location" id="location"
+                   value="{{ request.GET.location|default:'' }}"
+                   placeholder="Enter parish or location">
+
+            <button type="submit">Filter</button>
+
+            <a href="{% url 'volunteer_dashboard' %}">Clear</a>
+        </form>
+    </div>
+
     {% for task in available_tasks %}
-        <li>
-            <strong>{{ task.title }}</strong><br>
-            {{ task.description }}<br>
-            Location: {{ task.location }}<br>
-            Required Skills:
-            {% for s in task.needed_skills.all %}
-                {{ s.name }}{% if not forloop.last %}, {% endif %}
-            {% endfor %}
-            <br>
 
-            {% if task.is_full %}
-                <em>This task is full.</em>
-            {% else %}
-                Remaining Slots: {{ task.remaining_slots }}
+        <div class="task">
+            <h3>{{ task.title }}</h3>
+
+            <p>{{ task.description }}</p>
+            <p>Location: {{ task.location }}</p>
+
+            <p>
+                Required Skills:
+                {% for skill in task.needed_skills.all %}
+                    {{ skill.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Open to all skills
+                {% endfor %}
+            </p>
+
+            <p>Status: {{ task.get_status_display }}</p>
+
+            {% if task.remaining_slots != None %}
+                <p>Remaining Slots: {{ task.remaining_slots }}</p>
             {% endif %}
-        </li>
+
+            <form method="POST" action="{% url 'apply_for_effort' task.id %}">
+                {% csrf_token %}
+                <button type="submit">Apply for Task</button>
+            </form>
+        </div>
+
     {% empty %}
-        <li>No tasks available for your skillset.</li>
+        <p style="text-align:center;">No tasks available for your skillset or location.</p>
     {% endfor %}
-</ul>
+
+</section>
+
 <footer>
-    <p> Contact Us: </p>
-    <p> 1234567890 </p>
-    <p> drcp@admin.gmail.com </p>
-    <p> @drcp </p>
- </footer>
+    <p>Contact Us</p>
+    <p>1234567890</p>
+    <p>drcp@admin.gmail.com</p>
+    <p>@drcp</p>
+    <p>Disaster-Relief Coordination Platform</p>
+</footer>
+
 </body>
 </html>

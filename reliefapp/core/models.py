@@ -12,6 +12,24 @@ class UserProfile(models.Model):
         ('volunteer', 'Volunteer'),
         ('organization', 'Organization'),
     )
+    PARISHES = [
+    ("Hanover", "Hanover"),
+    ("St. Elizabeth", "St. Elizabeth"),
+    ("St. James", "St. James"),
+    ("Trelawny", "Trelawny"),
+    ("Westmoreland", "Westmoreland"),
+    ("Clarendon", "Clarendon"),
+    ("Manchester", "Manchester"),
+    ("St. Ann", "St. Ann"),
+    ("St. Catherine", "St. Catherine"),
+    ("St. Mary", "St. Mary"),
+    ("Kingston", "Kingston"),
+    ("Portland", "Portland"),
+    ("St. Andrew", "St. Andrew"),
+    ("St. Thomas", "St. Thomas"), ]
+
+    parish = models.CharField(max_length=30, choices=PARISHES, blank=True)
+    available = models.BooleanField(default=False)
     user_type = models.CharField(max_length=20, choices=USER_TYPES)
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     name = models.CharField(max_length=200)
@@ -57,6 +75,23 @@ class ReliefEffort(models.Model):
         if self.amt_volunteers_needed is None:
             return False
         return self.assigned_volunteers.count() >= self.amt_volunteers_needed
+
+    def sync_status(self):
+        if self.status in ['CANCELLED', 'CLOSED']:
+            return self.status
+
+        assigned_count = self.assigned_volunteers.count()
+        needed = self.amt_volunteers_needed
+
+        if needed is not None and assigned_count >= needed:
+            self.status = 'FULL'
+        elif assigned_count > 0:
+            self.status = 'PARTIALLY_FILLED'
+        else:
+            self.status = 'OPEN'
+
+        self.save(update_fields=['status'])
+        return self.status
     
     @property
     def skill_names(self):

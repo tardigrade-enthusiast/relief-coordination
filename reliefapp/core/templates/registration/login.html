@@ -1,8 +1,11 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | DRCP</title>
+    <link rel="stylesheet" href="{% static 'core/drcp.css' %}">
 </head>
 <body>
 
@@ -12,11 +15,18 @@
         <p>Your username or password is incorrect.</p>
     {% endif %}
 
-    <form method="POST">
+    <form method="POST" action="{% url 'login' %}">
         {% csrf_token %}
         {{ form.as_p }}
+
+        <input type="hidden" name="next" value="{{ next }}">
+
         <button type="submit">Login</button>
     </form>
+
+    <p>Don't have an account?
+        <a href="{% url 'homepage' %}">Back to Home</a>
+    </p>
 
 </body>
 </html>
