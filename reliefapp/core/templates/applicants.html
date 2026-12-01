@@ -1,33 +1,67 @@
-{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Task Applicants</title>
-</head>
-<body>
+    <meta charset="UTF-8">
+    <title>Applicants | DRCP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <h1>Applicants for {{ effort.title }}</h1>
+    <style>
+        body {
+            background-color: #e3e4fa;
+            font-family: 'Lora', serif;
+            margin: 40px;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #393d75;
+        }
+
+        .applicant {
+            background: white;
+            max-width: 650px;
+            margin: 15px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        a {
+            background: #555b9e;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Volunteer Applicants</h1>
+    <h2>{{ effort.title }}</h2>
 
     {% for applicant in applicants %}
-        <div>
+        <div class="applicant">
             <h3>{{ applicant.name }}</h3>
             <p>Email: {{ applicant.email }}</p>
             <p>Phone: {{ applicant.phone_number }}</p>
+            <p>Parish: {{ applicant.parish|default:"Not provided" }}</p>
 
-            <p>Skills:</p>
-            <ul>
+            <p>Skills:
                 {% for skill in applicant.skills.all %}
-                    <li>{{ skill.name }}</li>
+                    {{ skill.name }}{% if not forloop.last %}, {% endif %}
                 {% empty %}
-                    <li>No skills listed.</li>
+                    No skills listed.
                 {% endfor %}
-            </ul>
+            </p>
         </div>
     {% empty %}
-        <p>No applicants yet.</p>
+        <div class="applicant">
+            <p>No volunteers have applied for this task yet.</p>
+        </div>
     {% endfor %}
 
-    <a href="{% url 'organization_dashboard' %}">Back to Dashboard</a>
-
+    <p style="text-align:center; margin-top:30px;">
+        <a href="{% url 'organization_dashboard' %}">Back to Dashboard</a>
+    </p>
 </body>
 </html>

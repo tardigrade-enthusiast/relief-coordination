@@ -1,12 +1,42 @@
-{% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Access Error</title>
+    <meta charset="UTF-8">
+    <title>Error | DRCP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #e3e4fa;
+            font-family: 'Lora', serif;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 550px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        a {
+            display: inline-block;
+            background: #555b9e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Access Restricted</h1>
-    <p>{{ message }}</p>
-    <a href="{% url 'homepage' %}">Return Home</a>
+    <div class="container">
+        <h1>Oops!</h1>
+        <p>{{ message|default:"Something went wrong. Please try again." }}</p>
+        <a href="{% url 'homepage' %}">Return Home</a>
+    </div>
 </body>
 </html>

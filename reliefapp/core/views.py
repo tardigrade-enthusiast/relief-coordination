@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q, Count, F
 from .models import ReliefEffort, UserProfile
 from .forms import ReliefEffortForm
+from django.contrib import messages
 
 
 def homepage(request):
@@ -51,7 +52,12 @@ def volunteer_dashboard(request):
 
 @login_required
 def create_relief_effort(request):
-    user_profile = request.user.userprofile
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+
+    if not user_profile:
+        return render(request, "error.html", {
+            "message": "Please complete your registration first."
+        })
 
     if user_profile.user_type != 'organization':
         return render(request, "error.html", {
@@ -78,7 +84,12 @@ def create_relief_effort(request):
 
 @login_required
 def organization_dashboard(request):
-    user_profile = request.user.userprofile
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+
+    if not user_profile:
+        return render(request, "error.html", {
+            "message": "Please complete your registration before accessing the organization dashboard."
+        })
 
     if user_profile.user_type != 'organization':
         return render(request, "error.html", {
@@ -149,6 +160,7 @@ def apply_for_effort(request, effort_id):
         user_profile = request.user.userprofile
 
         if user_profile.user_type != 'volunteer':
+            messages.error(request, "Only volunteers can apply for relief efforts.")
             return redirect("volunteer_dashboard")
 
         effort = get_object_or_404(
@@ -157,9 +169,18 @@ def apply_for_effort(request, effort_id):
             status__in=['OPEN', 'PARTIALLY_FILLED']
         )
 
-        if not effort.is_full:
-            if not effort.assigned_volunteers.filter(id=user_profile.id).exists():
-                effort.applicants.add(user_profile)
+        if effort.is_full:
+            messages.error(request, "Sorry, this task is already full.")
+
+        elif effort.applicants.filter(id=user_profile.id).exists():
+            messages.info(request, "You have already applied for this task.")
+
+        elif effort.assigned_volunteers.filter(id=user_profile.id).exists():
+            messages.info(request, "You are already assigned to this task.")
+
+        else:
+            effort.applicants.add(user_profile)
+            messages.success(request, "Your application was submitted successfully!")
 
     return redirect("volunteer_dashboard")
 

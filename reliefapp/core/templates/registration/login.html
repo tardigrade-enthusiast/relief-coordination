@@ -5,14 +5,127 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Login | DRCP</title>
-    <link rel="stylesheet" href="{% static 'core/drcp.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e3e4fa;
+            font-family: "Lora", serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #393d75;
+        }
+
+        .login-container {
+            background: white;
+            width: 100%;
+            max-width: 430px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(57,61,117,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777a9e;
+            margin-bottom: 30px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d2e8;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        form input:focus {
+            outline: 2px solid #9297d0;
+            border-color: #555b9e;
+        }
+
+        button {
+            width: 100%;
+            background: #555b9e;
+            color: white;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #393d75;
+        }
+
+        .error {
+            background: #fce8e8;
+            color: #a33b3b;
+            padding: 12px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .back a {
+            color: #555b9e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back a:hover {
+            text-decoration: underline;
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Login</h1>
+<div class="login-container">
+
+    <h1>Welcome Back!</h1>
+    <p class="subtitle">Log in to your DRCP account.</p>
 
     {% if form.errors %}
-        <p>Your username or password is incorrect.</p>
+        <div class="error">
+            Your username or password is incorrect. Please try again.
+        </div>
     {% endif %}
 
     <form method="POST" action="{% url 'login' %}">
@@ -21,12 +134,14 @@
 
         <input type="hidden" name="next" value="{{ next }}">
 
-        <button type="submit">Login</button>
+        <button type="submit">Log In</button>
     </form>
 
-    <p>Don't have an account?
-        <a href="{% url 'homepage' %}">Back to Home</a>
-    </p>
+    <div class="back">
+        <a href="{% url 'homepage' %}">← Back to Home</a>
+    </div>
+
+</div>
 
 </body>
 </html>
