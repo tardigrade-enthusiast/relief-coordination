@@ -1,0 +1,24 @@
+from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.db.models import Prefetch
+
+from .models import ReliefEffort, UserProfile
+
+
+@login_required
+def org_skill_dashboard_viewing(request):
+    efforts = ReliefEffort.objects.filter(
+        created_by=request.user
+    ).prefetch_related(
+        'applicants__skills',
+        'needed_skills',
+        'assigned_volunteers'
+    )
+
+    return render(request, "org_skill_dashboard.html", {
+        "efforts": efforts
+    })
+
+#do we not already have this in views.py??? kayleigh i am confused asl
+#also my v env nah work am i doing it wrong or
+#ALSO we have an org_skill_dashboard in matching.py so ideally u would update it with this if it would work??

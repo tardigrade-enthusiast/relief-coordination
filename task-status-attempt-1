@@ -1,0 +1,18 @@
+def sync_status(self):
+        if self.status in ['CANCELLED', 'CLOSED']:
+            return self.status
+
+        assigned_count = self.assigned_volunteers.count()
+        needed = self.amt_volunteers_needed
+
+        if needed is not None and assigned_count >= needed:
+            self.status = 'FULL'
+        elif assigned_count > 0:
+            self.status = 'PARTIALLY_FILLED'
+        else:
+            self.status = 'OPEN'
+
+        self.save(update_fields=['status'])
+        return self.status
+
+#where do i put this lol
